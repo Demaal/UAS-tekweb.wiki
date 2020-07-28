@@ -1,12 +1,12 @@
 ## Memulai Angular
 Untuk pembuatan aplikasi Peserta UAS ini di perlukan framework Angular. Angular tersedia dalam berbagai macam Sistem Operasi (SO) diantaranya Linux, Windows, dan Mac. Untuk instalasi Angular Tulislah perintah berikut:
 
-npm install -g @angular/cli
+# npm install -g @angular/cli
 
 Membuat project baru Angular dilakukan menggunakan command line (cmd) NodeJs jika menggunakan Windows atau aplikasi Terminal jika menggunakan Linux. Tulislah perintah berikut:
 ![tekweb 1](https://user-images.githubusercontent.com/62334243/88697351-a67afc00-d12e-11ea-821f-39e84ccf6de8.png)
 
-ng new peserta-UAS
+# ng new peserta-UAS
 
 Perintah tersebut akan menghasilkan output Would you like to add Angular routing? (y/N). Ketik y untuk membuat Angular Routing yang berfungsi untuk mengatur navigasi halaman. Selanjutnya akan muncul pertanyaan Which stylesheet format would you like to use?. Pilihlah CSS untuk membuat pengaturan style desain menggunakan CSS.
 
@@ -24,7 +24,7 @@ Setelah terminal masuk kedalam folder aplikasi Angular tulislah perintah ng serv
 Tanda proses ini berhasil adalah munculnya informasi Compiled successfully. Buka browser Anda dan arahkan ke alamat localhost:4200. Artinya sistem Angular membuat server portable yang dapat diakses pada alamat domain localhost dengan port 4200.
 ![tekweb 3](https://user-images.githubusercontent.com/62334243/88697530-e80ba700-d12e-11ea-9292-5057412df38e.png)
 
-Struktur File Angular
+## Struktur File Angular
 Sebelum memulai lebih lanjut untuk membuat aplikasi, terlebih dahulu kita pahami struktur file pada Angular. Struktur file pada Angular adalah sebagai berikut:
 ![tekweb 4](https://user-images.githubusercontent.com/62334243/88697562-f6f25980-d12e-11ea-96ae-26a4329d7b25.png)
 
@@ -37,10 +37,10 @@ File utama pengembangan ada pada folder app. Folder tersebut berisi beberapa fil
 * app.component.ts untuk menuliskan perintah-perintah program termasuk algoritma.
 * app.module.ts file utama aplikasi untuk mengatur library-libary yang digunakan termasuk mengatur routing dan component yang digunakan.
 
-Memasang Template
+## Memasang Template
 Pada poject kali ini kita akan menggunakan Material Desain sebagai framework UI. Material Desain (MD) merupakan framework UI yang dibangun oleh Google untuk memudahkan pengembang membuat desain UI. Pengembang tidak perlu lagi membuat CSS untuk membuat aspek-aspek dasar UI seperti Button, Card, Navbar, Dialog, dll. Material desain dapat diakses melalui http://material.angular.io. Untuk mengintegrasikan MD kedalam project Angular tulis perintah berikut ini:
 
-ng add @angular/material
+# ng add @angular/material
 
 Pastikan terminal Anda sudah mengarah pada folder project Angular yang sebelumnya sudah dibuat. Jika server sebelumnya masih berjalan, tekan Ctrl+C untuk menghentikan server Angular yang berjalan.
 ![tekweb 5](https://user-images.githubusercontent.com/62334243/88697933-91529d00-d12f-11ea-9d85-aaf09a326dc9.png)
@@ -64,10 +64,10 @@ Tambahkan CSS pada file app.component.css dengan kode berikut ini:
 Setelah selesai mengedit beberapa file tadi,tulislah perintah ng serve maka tanda proses ini berhasil adalah munculnya informasi Compiled successfully. Buka browser Anda dan arahkan ke alamat localhost:4200. Artinya sistem Angular membuat server portable yang dapat diakses pada alamat domain localhost dengan port 4200. Hasilnya akan seperti ini:
 ![tekweb 9](https://user-images.githubusercontent.com/62334243/88699443-8b5dbb80-d131-11ea-802a-833e70d52c0c.png)
 
-Dialog Penambahan Peserta
+## Dialog Penambahan Peserta
 Aplikasi ini menggunakan MatDialog untuk menambahkan data baru. Membuat Component baru untuk membuat desain dialog. Melalui terminal,tuliskan perintah berikut.
 
-ng generate component tambah-peserta
+# ng generate component tambah-peserta
 
 Pastikan terminal sudah mengarah pada project Angular. Perintah diatas akan membuat beberapa file secara otomatis seperti tampak pada gambar berikut:
 ![tekweb 10](https://user-images.githubusercontent.com/62334243/88699887-176fe300-d132-11ea-8721-85c5666bfabd.png)
@@ -89,12 +89,12 @@ Menambahkan trigger pada tombol TAMBAH PESERTA yang ada pada Toolbar. Tombol ter
 Pada browser yang telah menjalankan Angular dengan alamat domain localhost dengan port 4200. Hasilnya akan seperti ini:
 ![tekweb 15](https://user-images.githubusercontent.com/62334243/88699884-16d74c80-d132-11ea-9db7-f5cfa6203a51.png)
 
-Dialog Detail Peserta
+## Dialog Detail Peserta
 Dialog detail peserta digunakan untuk menampilkan data peserta secara detail. Proses untuk membuat dialog detail peserta ini sama seperti saat membuat dialog tambah peserta. Perbedaannya hanyalah pada kode HTML pada dialog yang dibuat. Ikuti langkah berikut:
 
 Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
 
-ng generate component detail-peserta
+# ng generate component detail-peserta
 ![16](https://user-images.githubusercontent.com/62334243/88701448-3a02fb80-d134-11ea-9393-c367444f2b69.png)
 
 ambahkan kode HTML berikut ini pada detail-peserta.component.html:
@@ -106,12 +106,12 @@ Tambahkan komponen DetailPesertaComponent pada EntryComponents dalam file app.mo
 Kemudian panggil fungsi detailPeserta() melalui tombol DETAIL pada list menu.
 ![19](https://user-images.githubusercontent.com/62334243/88701457-3b342880-d134-11ea-977e-fec69525b08b.png)
 
-Membuat Dialog Konfirmasi Hapus Data
+## Membuat Dialog Konfirmasi Hapus Data
 Konfirmasi diperlukan ketika pengguna akan menghapus data. Hal ini dilakukan untuk memastikan bahwa pengguna benar-benar akan menghapus data, bukan disebabkan karena ketidaksengajaan menekan tombol hapus data. Pada kasus ini kita akan membuat konfirmasi menggunaka MatDialog. Ikuti langkah berikut ini.
 
 Pertama, membuat komponen dialog-konfirmasi menggunakan perintah berikut ini. Perintah ini adalah shortcut untuk membuat komponen baru pada Angular.
 
-ng g c dialog-konfirmasi
+# ng g c dialog-konfirmasi
 ![20](https://user-images.githubusercontent.com/62334243/88701460-3bccbf00-d134-11ea-8f67-6117eff01089.png)
 
 Kedua, Menambahkan DialogKonfirmasiComponent pada atribut entryComponents pada file app.module.ts.Import komponen DialogKonfirmasiComponent pada app.component.ts dan tambahkan fungsi untuk menampilkan dialog.
@@ -123,14 +123,14 @@ Ketiga, tambahkan kode HTML pada file dialog-konfirmasi/dialog-konfirmasi.html.
 Keempat, menambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmasi.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
 ![23](https://user-images.githubusercontent.com/62334243/88701468-3d968280-d134-11ea-8174-9e87726677ea.png)
 
-Mengubah Warna Background (Dark Mode)
+## Mengubah Warna Background (Dark Mode)
 dengan menambahkan code pada css, code yang di tambahkan pada file app.component.css adalah sebagai berikut :
 ![24](https://user-images.githubusercontent.com/62334243/88701472-3e2f1900-d134-11ea-8f63-32ae214f0b5a.png)
 
 Maka Tampilan pada website local 4200 akan seperti di bawah ini :
 ![25](https://user-images.githubusercontent.com/62334243/88701478-3ec7af80-d134-11ea-8286-c5922fe38284.png)
 
-Membuat Dialog Edit Data dengan rest API dari Codeigniter
+## Membuat Dialog Edit Data dengan rest API dari Codeigniter
 Pada tahap ini saya asumsikan Anda sudah memiliki Apache web service. Jika aplikasi tersebut belum terpasang pada perangkat Anda maka Anda dapat menggunakan aplikasi XAMPP yang dapat membantu Anda membuat web service dengan mudah. Bacalah panduan https://www.niagahoster.co.id/blog/cara-instal-xampp/ jika membutuhkan.
 
 API (Application Programming Interface) ini digunakan untuk media komunikasi antara aplikasi Angular dengan database. Hal ini dilakukan karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular untuk kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim. (Lihat skema aplikasi pada bagian awal)
@@ -139,7 +139,7 @@ Instalasi Codeigniter Framework PHP yang akan kita gunakan untuk membuat API ada
 
 Saya sarankan Anda menggunakan Codeigniter yang sudah dikonfirgurasi agar dapat digunakan untuk keperluan pembuatan API. Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
 
-Mengatur Koneksi HTTP Angular
+## Mengatur Koneksi HTTP Angular
 Menambahkan Data Baru, Menampilkan Data, Memperbarui Data, & Menghapus Data
 Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Ikuti langkah berikut untuk melakukan pengaturan koneksi HTTP pada angular.
 
@@ -157,7 +157,7 @@ Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tamba
 
 Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
 
-Menyediakan Data pada API
+## Menyediakan Data pada API
 Kita kembali pada aplikasi API Codeigniter. Skenario pada penyediaan data ini adalah sebagai berikut:
 
 Pertama, Membuat Mysql database. Untuk melakukan hal ini, buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.
@@ -173,7 +173,7 @@ Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanju
 Update file app.component.html sehingga seperti pada kode berikut:
 ![32](https://user-images.githubusercontent.com/62334243/88701441-38d1ce80-d134-11ea-8ab7-b0171ea346fe.png)
 
-Mendistribusikan Aplikasi ke Website
+## Mendistribusikan Aplikasi ke Website
 Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini:
 ![33](https://user-images.githubusercontent.com/62334243/88701443-396a6500-d134-11ea-8634-3eb11e37480f.png)
 
