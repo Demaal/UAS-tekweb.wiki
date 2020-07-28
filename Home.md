@@ -1,12 +1,12 @@
 ## Memulai Angular
 Untuk pembuatan aplikasi Peserta UAS ini di perlukan framework Angular. Angular tersedia dalam berbagai macam Sistem Operasi (SO) diantaranya Linux, Windows, dan Mac. Untuk instalasi Angular Tulislah perintah berikut:
 
-# npm install -g @angular/cli
+### npm install -g @angular/cli
 
 Membuat project baru Angular dilakukan menggunakan command line (cmd) NodeJs jika menggunakan Windows atau aplikasi Terminal jika menggunakan Linux. Tulislah perintah berikut:
 ![tekweb 1](https://user-images.githubusercontent.com/62334243/88697351-a67afc00-d12e-11ea-821f-39e84ccf6de8.png)
 
-# ng new peserta-UAS
+### ng new peserta-UAS
 
 Perintah tersebut akan menghasilkan output Would you like to add Angular routing? (y/N). Ketik y untuk membuat Angular Routing yang berfungsi untuk mengatur navigasi halaman. Selanjutnya akan muncul pertanyaan Which stylesheet format would you like to use?. Pilihlah CSS untuk membuat pengaturan style desain menggunakan CSS.
 
@@ -40,7 +40,7 @@ File utama pengembangan ada pada folder app. Folder tersebut berisi beberapa fil
 ## Memasang Template
 Pada poject kali ini kita akan menggunakan Material Desain sebagai framework UI. Material Desain (MD) merupakan framework UI yang dibangun oleh Google untuk memudahkan pengembang membuat desain UI. Pengembang tidak perlu lagi membuat CSS untuk membuat aspek-aspek dasar UI seperti Button, Card, Navbar, Dialog, dll. Material desain dapat diakses melalui http://material.angular.io. Untuk mengintegrasikan MD kedalam project Angular tulis perintah berikut ini:
 
-# ng add @angular/material
+### ng add @angular/material
 
 Pastikan terminal Anda sudah mengarah pada folder project Angular yang sebelumnya sudah dibuat. Jika server sebelumnya masih berjalan, tekan Ctrl+C untuk menghentikan server Angular yang berjalan.
 ![tekweb 5](https://user-images.githubusercontent.com/62334243/88697933-91529d00-d12f-11ea-9d85-aaf09a326dc9.png)
@@ -67,7 +67,7 @@ Setelah selesai mengedit beberapa file tadi,tulislah perintah ng serve maka tand
 ## Dialog Penambahan Peserta
 Aplikasi ini menggunakan MatDialog untuk menambahkan data baru. Membuat Component baru untuk membuat desain dialog. Melalui terminal,tuliskan perintah berikut.
 
-# ng generate component tambah-peserta
+### ng generate component tambah-peserta
 
 Pastikan terminal sudah mengarah pada project Angular. Perintah diatas akan membuat beberapa file secara otomatis seperti tampak pada gambar berikut:
 ![tekweb 10](https://user-images.githubusercontent.com/62334243/88699887-176fe300-d132-11ea-8721-85c5666bfabd.png)
@@ -94,7 +94,7 @@ Dialog detail peserta digunakan untuk menampilkan data peserta secara detail. Pr
 
 Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
 
-# ng generate component detail-peserta
+### ng generate component detail-peserta
 ![16](https://user-images.githubusercontent.com/62334243/88701448-3a02fb80-d134-11ea-9393-c367444f2b69.png)
 
 ambahkan kode HTML berikut ini pada detail-peserta.component.html:
@@ -111,7 +111,7 @@ Konfirmasi diperlukan ketika pengguna akan menghapus data. Hal ini dilakukan unt
 
 Pertama, membuat komponen dialog-konfirmasi menggunakan perintah berikut ini. Perintah ini adalah shortcut untuk membuat komponen baru pada Angular.
 
-# ng g c dialog-konfirmasi
+### ng g c dialog-konfirmasi
 ![20](https://user-images.githubusercontent.com/62334243/88701460-3bccbf00-d134-11ea-8f67-6117eff01089.png)
 
 Kedua, Menambahkan DialogKonfirmasiComponent pada atribut entryComponents pada file app.module.ts.Import komponen DialogKonfirmasiComponent pada app.component.ts dan tambahkan fungsi untuk menampilkan dialog.
