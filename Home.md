@@ -89,6 +89,96 @@ Menambahkan trigger pada tombol TAMBAH PESERTA yang ada pada Toolbar. Tombol ter
 Pada browser yang telah menjalankan Angular dengan alamat domain localhost dengan port 4200. Hasilnya akan seperti ini:
 ![tekweb 15](https://user-images.githubusercontent.com/62334243/88699884-16d74c80-d132-11ea-9db7-f5cfa6203a51.png)
 
+Dialog Detail Peserta
+Dialog detail peserta digunakan untuk menampilkan data peserta secara detail. Proses untuk membuat dialog detail peserta ini sama seperti saat membuat dialog tambah peserta. Perbedaannya hanyalah pada kode HTML pada dialog yang dibuat. Ikuti langkah berikut:
+
+Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
+
+ng generate component detail-peserta
+![16](https://user-images.githubusercontent.com/62334243/88701448-3a02fb80-d134-11ea-9393-c367444f2b69.png)
+
+ambahkan kode HTML berikut ini pada detail-peserta.component.html:
+![17](https://user-images.githubusercontent.com/62334243/88701450-3a02fb80-d134-11ea-987e-52eb0e525d5c.png)
+
+Tambahkan komponen DetailPesertaComponent pada EntryComponents dalam file app.module.ts. (Lihat langkah serupa pada bagian sebelum ini). Tambahkan juga komponen DetailPesertaComponent pada app.component.ts dan buat juga fungsi untuk membuka dialog.
+![18](https://user-images.githubusercontent.com/62334243/88701453-3a9b9200-d134-11ea-917b-fed4a2a3766e.png)
+
+Kemudian panggil fungsi detailPeserta() melalui tombol DETAIL pada list menu.
+![19](https://user-images.githubusercontent.com/62334243/88701457-3b342880-d134-11ea-977e-fec69525b08b.png)
+
+Membuat Dialog Konfirmasi Hapus Data
+Konfirmasi diperlukan ketika pengguna akan menghapus data. Hal ini dilakukan untuk memastikan bahwa pengguna benar-benar akan menghapus data, bukan disebabkan karena ketidaksengajaan menekan tombol hapus data. Pada kasus ini kita akan membuat konfirmasi menggunaka MatDialog. Ikuti langkah berikut ini.
+
+Pertama, membuat komponen dialog-konfirmasi menggunakan perintah berikut ini. Perintah ini adalah shortcut untuk membuat komponen baru pada Angular.
+
+ng g c dialog-konfirmasi
+![20](https://user-images.githubusercontent.com/62334243/88701460-3bccbf00-d134-11ea-8f67-6117eff01089.png)
+
+Kedua, Menambahkan DialogKonfirmasiComponent pada atribut entryComponents pada file app.module.ts.Import komponen DialogKonfirmasiComponent pada app.component.ts dan tambahkan fungsi untuk menampilkan dialog.
+![21](https://user-images.githubusercontent.com/62334243/88701461-3c655580-d134-11ea-8a01-a1f627774591.png)
+
+Ketiga, tambahkan kode HTML pada file dialog-konfirmasi/dialog-konfirmasi.html.
+![22](https://user-images.githubusercontent.com/62334243/88701465-3cfdec00-d134-11ea-9155-3ad2a36b88d8.png)
+
+Keempat, menambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmasi.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+![23](https://user-images.githubusercontent.com/62334243/88701468-3d968280-d134-11ea-8174-9e87726677ea.png)
+
+Mengubah Warna Background (Dark Mode)
+dengan menambahkan code pada css, code yang di tambahkan pada file app.component.css adalah sebagai berikut :
+![24](https://user-images.githubusercontent.com/62334243/88701472-3e2f1900-d134-11ea-8f63-32ae214f0b5a.png)
+
+Maka Tampilan pada website local 4200 akan seperti di bawah ini :
+![25](https://user-images.githubusercontent.com/62334243/88701478-3ec7af80-d134-11ea-8286-c5922fe38284.png)
+
+Membuat Dialog Edit Data dengan rest API dari Codeigniter
+Pada tahap ini saya asumsikan Anda sudah memiliki Apache web service. Jika aplikasi tersebut belum terpasang pada perangkat Anda maka Anda dapat menggunakan aplikasi XAMPP yang dapat membantu Anda membuat web service dengan mudah. Bacalah panduan https://www.niagahoster.co.id/blog/cara-instal-xampp/ jika membutuhkan.
+
+API (Application Programming Interface) ini digunakan untuk media komunikasi antara aplikasi Angular dengan database. Hal ini dilakukan karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular untuk kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim. (Lihat skema aplikasi pada bagian awal)
+
+Instalasi Codeigniter Framework PHP yang akan kita gunakan untuk membuat API adalah Codeigniter. Hal ini dipilih untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. Ikuti langkah berikut untuk membuat API menggunakan Codeigniter.
+
+Saya sarankan Anda menggunakan Codeigniter yang sudah dikonfirgurasi agar dapat digunakan untuk keperluan pembuatan API. Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+
+Mengatur Koneksi HTTP Angular
+Menambahkan Data Baru, Menampilkan Data, Memperbarui Data, & Menghapus Data
+Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Ikuti langkah berikut untuk melakukan pengaturan koneksi HTTP pada angular.
+
+Pertama, kita perlu untuk memasang modul HTTP pada app.module.ts untuk kondisi saya sudah terpasang sebelum koneksian CI ini, yaitu seperti berikut:
+![26](https://user-images.githubusercontent.com/62334243/88701479-3f604600-d134-11ea-8b98-636d0ba419f5.png)
+
+Berikutnya adalah membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal.
+![27](https://user-images.githubusercontent.com/62334243/88701481-3ff8dc80-d134-11ea-9b82-e34c24c1df7a.png)
+
+Perintah ng g service api akan menciptakan dua file yaitu api.service.spec.ts dan api.service.ts. Tuliskan kode berikut ini pada file api.service.ts.
+![28](https://user-images.githubusercontent.com/62334243/88701484-40917300-d134-11ea-8030-a45db4aa120f.png)
+
+Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts
+![29](https://user-images.githubusercontent.com/62334243/88701487-412a0980-d134-11ea-927c-60f8134a67d4.png)
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+
+Menyediakan Data pada API
+Kita kembali pada aplikasi API Codeigniter. Skenario pada penyediaan data ini adalah sebagai berikut:
+
+Pertama, Membuat Mysql database. Untuk melakukan hal ini, buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.
+
+Setelah itu, kita perlu menyediakan Data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama.
+![30](https://user-images.githubusercontent.com/62334243/88701488-41c2a000-d134-11ea-8947-7f1c3a6488fa.png)
+
+erikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+![31](https://user-images.githubusercontent.com/62334243/88701436-37a0a180-d134-11ea-9217-b0be57d02f10.png)
+
+Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
+
+Update file app.component.html sehingga seperti pada kode berikut:
+![32](https://user-images.githubusercontent.com/62334243/88701441-38d1ce80-d134-11ea-8ab7-b0171ea346fe.png)
+
+Mendistribusikan Aplikasi ke Website
+Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini:
+![33](https://user-images.githubusercontent.com/62334243/88701443-396a6500-d134-11ea-8634-3eb11e37480f.png)
+
+File hasil deployment Angular yang dapat dijalankan di berbagai lingkungan misalnya web, ekstensi Chrome, aplikasi desktop, maupun aplikasi mobile. Pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat. Itulah aplikasi Angular pertama Anda yang berhasil didistribusikan dalam web.
+
 
 
 
