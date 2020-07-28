@@ -1,4 +1,4 @@
-1. Memulai Angular
+## Memulai Angular
 Untuk pembuatan aplikasi Peserta UAS ini di perlukan framework Angular. Angular tersedia dalam berbagai macam Sistem Operasi (SO) diantaranya Linux, Windows, dan Mac. Untuk instalasi Angular Tulislah perintah berikut:
 
 npm install -g @angular/cli
